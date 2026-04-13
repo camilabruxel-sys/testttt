@@ -1,1 +1,420 @@
-iusdhfs
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology of Arteries & Blood Vessels</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0f1a;
+    --card: #111827;
+    --card-border: #1e293b;
+    --accent: #e63946;
+    --accent-soft: rgba(230, 57, 70, 0.15);
+    --blue: #457b9d;
+    --blue-soft: rgba(69, 123, 157, 0.15);
+    --green: #2a9d8f;
+    --green-soft: rgba(42, 157, 143, 0.15);
+    --orange: #f4a261;
+    --text: #f1faee;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(170deg, var(--bg) 0%, #0f172a 100%);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    padding: 24px 12px 48px;
+  }
+
+  .header { text-align: center; margin-bottom: 28px; }
+  .header-tag {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: clamp(22px, 5vw, 34px); font-weight: 400; line-height: 1.2;
+  }
+  .header h1 .red { color: var(--accent); }
+  .header h1 .blue { color: var(--blue); }
+
+  /* Navigation */
+  .nav {
+    display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 28px; padding: 0 4px;
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.04); border: 1.5px solid var(--card-border);
+    border-radius: 40px; padding: 8px 14px; color: var(--text-muted);
+    font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 5px;
+    font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+    transition: all 0.3s ease;
+  }
+  .nav-btn:hover { border-color: var(--text-dim); color: var(--text); }
+  .nav-btn.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+  .nav-btn .icon { font-size: 15px; }
+
+  /* Card */
+  .card {
+    max-width: 620px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--card-border); border-radius: 18px; overflow: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .card.fading { opacity: 0; transform: translateY(14px); }
+
+  .visual-area {
+    background: rgba(0,0,0,0.3); padding: 28px 20px 20px;
+    display: flex; justify-content: center; align-items: center; min-height: 190px;
+  }
+  .visual-area svg { width: 100%; max-width: 280px; }
+
+  .text-area { padding: 24px 24px 12px; }
+  .section-num {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(19px, 4vw, 26px); font-weight: 400; margin-bottom: 4px;
+  }
+  .section-sub {
+    font-size: 13px; color: var(--accent); font-family: 'JetBrains Mono', monospace;
+    font-style: italic; margin-bottom: 16px;
+  }
+  .section-body {
+    font-size: 16px; line-height: 1.8; color: var(--text-muted);
+  }
+
+  /* Facts */
+  .facts {
+    display: flex; border-top: 1px solid var(--card-border); margin-top: 18px;
+  }
+  .fact {
+    flex: 1; padding: 16px 10px; text-align: center;
+  }
+  .fact:not(:last-child) { border-right: 1px solid var(--card-border); }
+  .fact-num {
+    font-size: 19px; font-weight: 700; color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .fact-unit {
+    font-size: 10px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .fact-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Prev / Next */
+  .controls {
+    max-width: 620px; margin: 18px auto 0; display: flex; justify-content: space-between;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);
+    border-radius: 10px; padding: 10px 22px; color: var(--text-muted);
+    font-size: 13px; cursor: pointer; font-family: 'JetBrains Mono', monospace;
+    transition: all 0.25s;
+  }
+  .ctrl-btn:hover:not(:disabled) { border-color: var(--text-dim); color: var(--text); }
+  .ctrl-btn:disabled { opacity: 0.35; cursor: default; }
+  .ctrl-btn.next-active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+
+  /* Progress dots */
+  .dots {
+    display: flex; justify-content: center; gap: 8px; margin-top: 22px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 4px; background: var(--card-border);
+    cursor: pointer; transition: all 0.3s ease;
+  }
+  .dot.active { width: 26px; background: var(--accent); }
+
+  /* Layer hover */
+  .layer-rect { transition: opacity 0.3s; cursor: pointer; }
+  .layer-label { transition: fill 0.3s; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Interactive Guide</div>
+  <h1>Biology of <span class="red">Arteries</span> &amp; <span class="blue">Blood Vessels</span></h1>
+</div>
+
+<div class="nav" id="nav"></div>
+
+<div class="card" id="card">
+  <div class="visual-area" id="visualArea"></div>
+  <div class="text-area">
+    <div class="section-num" id="sectionNum"></div>
+    <h2 class="section-title" id="sectionTitle"></h2>
+    <p class="section-sub" id="sectionSub"></p>
+    <p class="section-body" id="sectionBody"></p>
+  </div>
+  <div class="facts" id="facts"></div>
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" id="prevBtn" onclick="go(active-1)">← Previous</button>
+  <button class="ctrl-btn" id="nextBtn" onclick="go(active+1)">Next →</button>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<script>
+const SECTIONS = [
+  {
+    id:"overview", label:"The Body", icon:"🫀",
+    title:"Your Circulatory System", subtitle:"A living highway inside you",
+    content:"Your body contains about 60,000 miles of blood vessels — enough to wrap around the Earth more than twice. Arteries, veins, and capillaries form a closed loop that delivers oxygen and nutrients to every single cell, then carries waste away. The heart pumps roughly 2,000 gallons of blood through this network every day.",
+    visual:"heart",
+    facts:[{num:"60,000",unit:"miles",desc:"of blood vessels"},{num:"2,000",unit:"gal/day",desc:"blood pumped"},{num:"100,000",unit:"beats",desc:"per day"}]
+  },
+  {
+    id:"arteries", label:"Arteries", icon:"🔴",
+    title:"Arteries: The Delivery System", subtitle:"High-pressure oxygen highways",
+    content:"Arteries carry oxygen-rich blood away from the heart to your organs and tissues. They have thick, elastic, muscular walls that withstand the high pressure of each heartbeat. The largest artery — the aorta — is about the diameter of a garden hose. As arteries branch farther from the heart, they become smaller arterioles, eventually feeding into tiny capillaries.",
+    visual:"artery",
+    facts:[{num:"~120",unit:"mmHg",desc:"systolic pressure"},{num:"3",unit:"layers",desc:"in artery walls"},{num:"1 inch",unit:"wide",desc:"aorta diameter"}]
+  },
+  {
+    id:"layers", label:"Wall Layers", icon:"🧬",
+    title:"Anatomy of an Artery Wall", subtitle:"Three layers, three jobs",
+    content:"Every artery wall has three distinct layers. The tunica intima (inner) is a smooth lining that lets blood flow with minimal friction. The tunica media (middle) is made of smooth muscle and elastic fibers — it contracts and relaxes to regulate blood pressure and flow. The tunica adventitia (outer) is tough connective tissue that anchors the artery in place and protects it.",
+    visual:"layers",
+    facts:[{num:"Intima",unit:"inner",desc:"smooth endothelium"},{num:"Media",unit:"middle",desc:"muscle + elastic"},{num:"Adventitia",unit:"outer",desc:"connective tissue"}]
+  },
+  {
+    id:"capillaries", label:"Capillaries", icon:"🩸",
+    title:"Capillaries: The Exchange Zone", subtitle:"Where the real magic happens",
+    content:"Capillaries are the tiniest blood vessels — so narrow that red blood cells pass through in single file. Their walls are just one cell thick, allowing oxygen and nutrients to diffuse out into surrounding tissues, while carbon dioxide and waste products diffuse in. This exchange is the entire purpose of the circulatory system. Every living cell in your body is within a few cells' distance of a capillary.",
+    visual:"capillary",
+    facts:[{num:"5–10",unit:"μm",desc:"capillary diameter"},{num:"1 cell",unit:"thick",desc:"capillary wall"},{num:"~10B",unit:"total",desc:"capillaries in body"}]
+  },
+  {
+    id:"veins", label:"Veins", icon:"🔵",
+    title:"Veins: The Return Trip", subtitle:"Low-pressure highways back home",
+    content:"After capillaries deliver oxygen and collect waste, blood enters the venous system for the journey back to the heart. Veins have thinner walls than arteries because the pressure is much lower. To prevent backflow, veins contain one-way valves — especially in the legs, where blood must travel upward against gravity. The largest veins — the superior and inferior vena cava — empty directly into the heart's right atrium.",
+    visual:"vein",
+    facts:[{num:"~70%",unit:"of blood",desc:"is in veins"},{num:"One-way",unit:"valves",desc:"prevent backflow"},{num:"~15",unit:"mmHg",desc:"venous pressure"}]
+  },
+  {
+    id:"health", label:"Health", icon:"💚",
+    title:"Keeping Arteries Healthy", subtitle:"Prevention is the best medicine",
+    content:"Atherosclerosis — the buildup of fatty plaque inside artery walls — is the leading cause of heart attacks and strokes worldwide. It develops silently over decades. A heart-healthy diet rich in vegetables, fruits, whole grains, and omega-3 fatty acids helps protect your arteries. Regular aerobic exercise strengthens the heart and keeps vessels elastic. Avoiding smoking, managing stress, and controlling blood pressure are also essential.",
+    visual:"health",
+    facts:[{num:"#1",unit:"killer",desc:"heart disease globally"},{num:"150 min",unit:"/week",desc:"recommended exercise"},{num:"< 120/80",unit:"mmHg",desc:"ideal blood pressure"}]
+  }
+];
+
+let active = 0;
+let animating = false;
+
+/* ── Build nav buttons ── */
+const nav = document.getElementById('nav');
+SECTIONS.forEach((s, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'nav-btn' + (i === 0 ? ' active' : '');
+  btn.innerHTML = `<span class="icon">${s.icon}</span>${s.label}`;
+  btn.onclick = () => go(i);
+  btn.id = 'nav-' + i;
+  nav.appendChild(btn);
+});
+
+/* ── Build dots ── */
+const dotsEl = document.getElementById('dots');
+SECTIONS.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.id = 'dot-' + i;
+  d.onclick = () => go(i);
+  dotsEl.appendChild(d);
+});
+
+/* ── SVG visuals ── */
+const visuals = {
+  heart: () => `
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hg" cx="50%" cy="40%"><stop offset="0%" stop-color="#e63946"/><stop offset="100%" stop-color="#9b1d25"/></radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#glow)">
+        <path d="M100 170 C40 120 10 80 30 50 C50 20 80 30 100 60 C120 30 150 20 170 50 C190 80 160 120 100 170Z" fill="url(#hg)" stroke="#ff6b7a" stroke-width="1.5">
+          <animate attributeName="d" values="M100 170 C40 120 10 80 30 50 C50 20 80 30 100 60 C120 30 150 20 170 50 C190 80 160 120 100 170Z;M100 165 C45 118 15 78 32 48 C52 18 82 28 100 55 C118 28 148 18 168 48 C185 78 155 118 100 165Z;M100 170 C40 120 10 80 30 50 C50 20 80 30 100 60 C120 30 150 20 170 50 C190 80 160 120 100 170Z" dur="1s" repeatCount="indefinite"/>
+        </path>
+      </g>
+      <path d="M100 60 Q100 30 80 15" fill="none" stroke="#e63946" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+      <path d="M100 60 Q100 30 120 15" fill="none" stroke="#e63946" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M60 50 Q50 30 40 15" fill="none" stroke="#457b9d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+      <path d="M140 50 Q150 30 160 15" fill="none" stroke="#457b9d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    </svg>`,
+
+  artery: () => `
+    <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="af" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#e63946"><animate attributeName="stop-color" values="#e63946;#ff6b7a;#e63946" dur="1.5s" repeatCount="indefinite"/></stop>
+          <stop offset="100%" stop-color="#9b1d25"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="40" width="220" height="80" rx="40" fill="url(#af)" opacity="0.25"/>
+      <rect x="10" y="40" width="220" height="80" rx="40" fill="none" stroke="#e63946" stroke-width="2.5" opacity="0.7"/>
+      <rect x="30" y="60" width="180" height="40" rx="20" fill="#e63946" opacity="0.3"/>
+      ${[0,1,2,3,4].map(i => `<ellipse cx="0" cy="80" rx="8" ry="5.5" fill="#ff4d5a" opacity="0.85"><animate attributeName="cx" from="${30+i*10}" to="220" dur="${1.8+i*0.3}s" repeatCount="indefinite"/></ellipse>`).join('')}
+      <line x1="120" y1="38" x2="120" y2="20" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+      <text x="120" y="14" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">ARTERY WALL</text>
+    </svg>`,
+
+  layers: () => `
+    <svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">
+      <rect class="layer-rect" x="10" y="10" width="170" height="30" rx="6" fill="#457b9d" opacity="0.45"
+        onmouseenter="this.setAttribute('opacity','0.9');this.nextElementSibling.nextElementSibling.setAttribute('fill','#457b9d')"
+        onmouseleave="this.setAttribute('opacity','0.45');this.nextElementSibling.nextElementSibling.setAttribute('fill','#94a3b8')"/>
+      <rect x="10" y="10" width="170" height="30" rx="6" fill="none" stroke="#457b9d" stroke-width="0.5" opacity="0.3"/>
+      <text class="layer-label" x="195" y="29" fill="#94a3b8" font-size="11" font-family="monospace">Adventitia</text>
+
+      <rect class="layer-rect" x="10" y="48" width="170" height="30" rx="6" fill="#2a9d8f" opacity="0.45"
+        onmouseenter="this.setAttribute('opacity','0.9');this.nextElementSibling.nextElementSibling.setAttribute('fill','#2a9d8f')"
+        onmouseleave="this.setAttribute('opacity','0.45');this.nextElementSibling.nextElementSibling.setAttribute('fill','#94a3b8')"/>
+      <rect x="10" y="48" width="170" height="30" rx="6" fill="none" stroke="#2a9d8f" stroke-width="0.5" opacity="0.3"/>
+      <text class="layer-label" x="195" y="67" fill="#94a3b8" font-size="11" font-family="monospace">Media</text>
+
+      <rect class="layer-rect" x="10" y="86" width="170" height="24" rx="6" fill="#e63946" opacity="0.45"
+        onmouseenter="this.setAttribute('opacity','0.9');this.nextElementSibling.nextElementSibling.setAttribute('fill','#e63946')"
+        onmouseleave="this.setAttribute('opacity','0.45');this.nextElementSibling.nextElementSibling.setAttribute('fill','#94a3b8')"/>
+      <rect x="10" y="86" width="170" height="24" rx="6" fill="none" stroke="#e63946" stroke-width="0.5" opacity="0.3"/>
+      <text class="layer-label" x="195" y="102" fill="#94a3b8" font-size="11" font-family="monospace">Intima</text>
+
+      <text x="10" y="125" fill="#64748b" font-size="8" font-family="monospace">Hover each layer</text>
+    </svg>`,
+
+  capillary: () => `
+    <svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="50" width="220" height="30" rx="15" fill="none" stroke="#e63946" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+      ${[0,1,2].map(i => `<ellipse cx="0" cy="65" rx="7" ry="4.5" fill="#e63946" opacity="0.75"><animate attributeName="cx" from="20" to="225" dur="${2.5+i*0.5}s" repeatCount="indefinite"/></ellipse>`).join('')}
+      ${[60,120,180].map((x,i) => `
+        <circle cx="${x}" cy="50" r="3" fill="#2a9d8f" opacity="0.7">
+          <animate attributeName="cy" from="50" to="20" dur="2s" begin="${i*0.6}s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.7" to="0" dur="2s" begin="${i*0.6}s" repeatCount="indefinite"/>
+        </circle>
+        <text x="${x}" y="48" text-anchor="middle" fill="#2a9d8f" font-size="7" font-weight="bold">
+          <animate attributeName="y" from="48" to="18" dur="2s" begin="${i*0.6}s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.8" to="0" dur="2s" begin="${i*0.6}s" repeatCount="indefinite"/>
+          O₂
+        </text>`).join('')}
+      ${[80,140,200].map((x,i) => `
+        <circle cx="${x}" cy="80" r="3" fill="#94a3b8" opacity="0">
+          <animate attributeName="cy" from="110" to="80" dur="2s" begin="${i*0.7}s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0" to="0.6" dur="2s" begin="${i*0.7}s" repeatCount="indefinite"/>
+        </circle>
+        <text x="${x}" y="115" text-anchor="middle" fill="#94a3b8" font-size="7">
+          <animate attributeName="y" from="115" to="85" dur="2s" begin="${i*0.7}s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0" to="0.7" dur="2s" begin="${i*0.7}s" repeatCount="indefinite"/>
+          CO₂
+        </text>`).join('')}
+      <text x="120" y="138" text-anchor="middle" fill="#64748b" font-size="8" font-family="monospace">Gas exchange at capillary</text>
+    </svg>`,
+
+  vein: () => `
+    <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0%" stop-color="#457b9d"/><stop offset="100%" stop-color="#1d3557"/></linearGradient></defs>
+      <rect x="10" y="40" width="220" height="70" rx="35" fill="url(#vg)" opacity="0.25"/>
+      <rect x="10" y="40" width="220" height="70" rx="35" fill="none" stroke="#457b9d" stroke-width="2" opacity="0.6"/>
+      ${[80,150].map(x => `<path d="M${x} 45 L${x+8} 75 L${x} 75Z" fill="#457b9d" opacity="0.5"/><path d="M${x} 105 L${x+8} 75 L${x} 75Z" fill="#457b9d" opacity="0.5"/>`).join('')}
+      ${[0,1,2,3].map(i => `<circle cx="0" cy="75" r="5" fill="#457b9d" opacity="0.6"><animate attributeName="cx" from="${20+i*12}" to="225" dur="${2.5+i*0.4}s" repeatCount="indefinite"/></circle>`).join('')}
+      <text x="80" y="135" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">VALVE</text>
+      <line x1="80" y1="128" x2="84" y2="112" stroke="#64748b" stroke-width="0.8"/>
+      <text x="150" y="135" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">VALVE</text>
+      <line x1="150" y1="128" x2="154" y2="112" stroke="#64748b" stroke-width="0.8"/>
+    </svg>`,
+
+  health: () => `
+    <svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
+      <text x="60" y="14" text-anchor="middle" fill="#2a9d8f" font-size="9" font-family="monospace">HEALTHY</text>
+      <rect x="5" y="20" width="110" height="50" rx="25" fill="#2a9d8f" opacity="0.2"/>
+      <rect x="5" y="20" width="110" height="50" rx="25" fill="none" stroke="#2a9d8f" stroke-width="1.5"/>
+      <rect x="20" y="32" width="80" height="26" rx="13" fill="#2a9d8f" opacity="0.25"/>
+      <ellipse cx="45" cy="45" rx="6" ry="4" fill="#e63946" opacity="0.7">
+        <animate attributeName="cx" from="25" to="95" dur="1.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <text x="180" y="14" text-anchor="middle" fill="#e63946" font-size="9" font-family="monospace">BLOCKED</text>
+      <rect x="125" y="20" width="110" height="50" rx="25" fill="#e63946" opacity="0.15"/>
+      <rect x="125" y="20" width="110" height="50" rx="25" fill="none" stroke="#e63946" stroke-width="1.5"/>
+      <ellipse cx="180" cy="28" rx="18" ry="10" fill="#f4a261" opacity="0.6"/>
+      <ellipse cx="175" cy="62" rx="15" ry="8" fill="#f4a261" opacity="0.5"/>
+      <rect x="140" y="38" width="60" height="14" rx="7" fill="#e63946" opacity="0.15"/>
+      <text x="120" y="100" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">Plaque narrows the artery</text>
+      <path d="M60 90 Q120 110 180 90" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+      <text x="120" y="130" text-anchor="middle" fill="#2a9d8f" font-size="9" font-weight="bold" font-family="monospace">Exercise + Diet = Prevention</text>
+    </svg>`
+};
+
+/* ── Render ── */
+function render() {
+  const s = SECTIONS[active];
+  document.getElementById('visualArea').innerHTML = visuals[s.visual]();
+  document.getElementById('sectionNum').textContent =
+    String(active + 1).padStart(2, '0') + ' / ' + String(SECTIONS.length).padStart(2, '0');
+  document.getElementById('sectionTitle').textContent = s.title;
+  document.getElementById('sectionSub').textContent = s.subtitle;
+  document.getElementById('sectionBody').textContent = s.content;
+
+  let factsHTML = '';
+  s.facts.forEach((f, i) => {
+    factsHTML += `<div class="fact" style="${i < 2 ? 'border-right:1px solid var(--card-border)' : ''}">
+      <div class="fact-num">${f.num}</div>
+      <div class="fact-unit">${f.unit}</div>
+      <div class="fact-desc">${f.desc}</div>
+    </div>`;
+  });
+  document.getElementById('facts').innerHTML = factsHTML;
+
+  // Update nav
+  document.querySelectorAll('.nav-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === active);
+  });
+
+  // Update dots
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('active', i === active);
+  });
+
+  // Update controls
+  const prev = document.getElementById('prevBtn');
+  const next = document.getElementById('nextBtn');
+  prev.disabled = active === 0;
+  next.disabled = active === SECTIONS.length - 1;
+  next.className = active === SECTIONS.length - 1 ? 'ctrl-btn' : 'ctrl-btn next-active';
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= SECTIONS.length || idx === active || animating) return;
+  animating = true;
+  const card = document.getElementById('card');
+  card.classList.add('fading');
+  setTimeout(() => {
+    active = idx;
+    render();
+    card.classList.remove('fading');
+    animating = false;
+  }, 280);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(active + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(active - 1);
+});
+
+render();
+</script>
+</body>
+</html>
